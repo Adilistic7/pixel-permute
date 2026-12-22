@@ -1,3 +1,3 @@
-"""pixel-permute (ppm) — Day-1 rank-based pixel rearrangement."""
+"""pixel-permute (ppm) — pixel rearrangement: target structure, source colours."""
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
