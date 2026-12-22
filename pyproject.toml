@@ -9,7 +9,7 @@ description = "Pixel-permute: rearrange the pixels of any source image so it loo
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
-authors = [{ name = "ppm contributors" }]
+authors = [{ name = "Adilistic7", email = "1109557326@qq.com" }]
 keywords = ["pixel-sorting", "obamify", "image-processing", "2-opt", "numba", "simulated-annealing"]
 classifiers = [
   "License :: OSI Approved :: MIT License",

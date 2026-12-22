@@ -157,7 +157,7 @@ report/figs/    报告用四张图
 
 ## 许可与致谢
 
-代码以 [MIT](LICENSE) 许可发布（`Copyright (c) 2026 ppm contributors`）。
+代码以 [MIT](LICENSE) 许可发布（`Copyright (c) 2026 Adilistic7`）。
 算法思路致敬 [Spu7Nix/obamify](https://github.com/Spu7Nix/obamify)（MIT）：代价函数、2-opt + 收缩窗口、
 权重图与裁切交互；本项目是独立的 Python / numba / PySide6 实现，动画走"录快照回放 + 飞行插值"，
 而不是原作 `drawing_process` 式的逐帧重跑。
