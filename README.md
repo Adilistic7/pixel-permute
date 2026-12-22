@@ -5,9 +5,9 @@ A clean-room Python re-implementation of [Spu7Nix/obamify](https://github.com/Sp
 source image so the result's structure follows a target image, with CLI, GIF playback, a PySide6 desktop app and a
 52-run experiment suite.
 
+[![ci](https://github.com/Adilistic7/pixel-permute/actions/workflows/ci.yml/badge.svg)](https://github.com/Adilistic7/pixel-permute/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![tests](https://img.shields.io/badge/tests-71%20passed-brightgreen)
 
 ![过程回放：逐代快照，结构从源图逐渐变成目标人脸](docs/images/demo_process.gif)
 
