@@ -9,7 +9,10 @@ source image so the result's structure follows a target image, with CLI, GIF pla
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![tests](https://img.shields.io/badge/tests-71%20passed-brightgreen)
 
-![飞行动画](docs/images/demo_fly.gif)
+![过程回放：逐代快照，结构从源图逐渐变成目标人脸](docs/images/demo_process.gif)
+
+<sub>过程回放：每一代记录一张快照，回放时能看到结构逐代"长"成目标图。飞行插值版本见
+[docs/images/demo_fly.gif](docs/images/demo_fly.gif)。</sub>
 
 ## English TL;DR
 
@@ -48,7 +51,8 @@ python -m ppm.gui      # 或安装后直接：ppm-gui
 
 ![GUI](docs/images/gui.png)
 
-> 截图来自无头环境（`QT_QPA_PLATFORM=offscreen`），该环境没有字体库，中文显示为方框；正常桌面下文字正常。
+> 截图：offscreen 模式下用 Microsoft YaHei 渲染，参数为默认值（side=128、P=13、auto 权重、numba），
+> 画布停在过程回放的最后一帧（即最终结果）。
 
 ## 参数
 
