@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# numba 缓存（一般已在 __pycache__ 内，兜底）
+*.nbc
+*.nbi
+
+# 运行时产物 / 编辑器 / 系统
+out/
+.screenshots/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# 实验每次运行的中间产物（可由 experiments/run_all.py 重新生成）
+# 保留 runs.csv、summary.md、eval_gap/gap.csv 三个汇总文件
+experiments/results/*/*/

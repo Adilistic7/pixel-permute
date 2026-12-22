@@ -1,0 +1,6 @@
+numpy>=1.26
+pillow>=10.0
+# optional accelerator: --engine auto/numba falls back to the py kernel without it
+numba>=0.59
+# optional desktop shell: python -m ppm.gui
+PySide6>=6.6

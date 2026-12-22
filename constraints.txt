@@ -1,0 +1,37 @@
+# 环境快照：本项目全部验收通过时的一组合法版本
+# 用法：pip install -e ".[gui,eval]" -c constraints.txt
+# 说明：只锁本项目直接依赖 + 其传递依赖（不含与本项目无关的包）；Python 3.13.12 / Windows 实测。
+
+# 运行时（pyproject.toml 的 dependencies）
+numpy==2.4.6
+pillow==12.2.0
+
+# 可选加速器（extras: fast）
+numba==0.68.1
+llvmlite==0.50.0
+
+# 可选桌面外壳（extras: gui）
+PySide6==6.12.1
+PySide6-Essentials==6.12.1
+PySide6-Addons==6.12.1
+shiboken6==6.12.1
+
+# 可选实验/报告依赖（extras: eval），只在 experiments/ 与 tests/ 里出现
+scipy==1.17.1
+matplotlib==3.10.9
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.63.0
+kiwisolver==1.5.0
+packaging==25.0
+pyparsing==3.3.2
+python-dateutil==2.9.0.post0
+six==1.17.0
+
+# 测试
+pytest==9.2.0
+iniconfig==2.3.1
+pluggy==1.7.0
+
+# 可选进度条（代码允许 tqdm，但项目当前未使用）
+tqdm==4.67.3
