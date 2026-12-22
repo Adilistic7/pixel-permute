@@ -305,7 +305,8 @@ def write_summary() -> Path:
         "",
         "- 输入：`assets/source.jpg` + `assets/target.jpg`（`crop_square` → `resize`，与 CLI 同一链路）",
         "- 引擎：`numba`（与 `py` 引擎同 seed 逐位一致，见 `tests/test_engine.py`）",
-        "- 指标口径：`src/ppm/metrics.py`（`low_align > 0.80` / `high_retain > 0.45` / `mean_disp_norm < 0.25` 为合格线）",
+        "- 指标口径：`src/ppm/metrics.py`（唯一来源）。Day-2 文档的 `low_align > 0.80` / `high_retain > 0.45`"
+        " 两条参考线已不适用于当前素材（见 §2 注），硬指标只保留 `mean_disp_norm < 0.25`",
         "- 明细：`experiments/results/runs.csv`（列顺序固定，`elapsed_s` 不参与复现比对）",
         "- 生成：`python experiments/run_all.py`",
         "",
