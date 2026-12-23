@@ -1,4 +1,4 @@
-# 复现指南（Day-6）
+# 复现指南
 
 从零到"全部图表 + 全部数字"的步骤。所有命令在仓库根目录执行。
 
@@ -57,7 +57,7 @@ python -m ppm.gui        # 或：ppm-gui
 python -m pytest tests/ -q
 ```
 
-预期：`71 passed`（Day-1 ~ Day-6 全部验收；约 25 s）。GUI 测试由 `tests/conftest.py` 强制 offscreen。
+预期：`71 passed`（全部验收测试；约 25 s）。GUI 测试由 `tests/conftest.py` 强制 offscreen。
 
 ## 5. 全部实验
 
@@ -103,12 +103,12 @@ PY
 
 按这个顺序排查：
 
-1. **`engine` 是否混用**：`numba` 与 `py` 同 seed 逐位一致，但和其它实现（Day-2/3 的 `default_rng` 版本）不一致。
+1. **`engine` 是否混用**：`numba` 与 `py` 同 seed 逐位一致，但和其它实现（早期的 `default_rng` 版本）不一致。
    `runs.csv` 的 `engine` 列必须是 `numba`。
 2. **numpy 版本**：`argsort(kind="stable")` 与浮点求和的实现细节可能随版本变化；先对齐 `constraints.txt`。
 3. **输入图**：实验固定用 `assets/source.jpg` + `assets/target.jpg`，链路是 `crop_square → resize`（与 CLI 相同）。
    换图后 `run_id` 会变（输入 sha1 参与了哈希）。
-4. **`high_retain` 低得可疑**：Day-6 口径是 `H = luma − blur(luma, σ_low=8)`。用下面的命令核对
+4. **`high_retain` 低得可疑**：当前口径是 `H = luma − blur(luma, σ_low=8)`。用下面的命令核对
    "不是实现偏差，而是这个指标在 128 上本来就接近 0"：
 
 ```bash

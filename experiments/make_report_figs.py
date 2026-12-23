@@ -1,4 +1,4 @@
-"""Day-6 report figures (doc §5.5): four PNGs under report/figs/.
+"""Report figures (doc §5.5): four PNGs under report/figs/.
 
     python experiments/make_report_figs.py
 """
@@ -46,7 +46,7 @@ def _up(img: np.ndarray) -> np.ndarray:
 
 
 def fig1_pipeline() -> Path:
-    """source | Day-1 rank | Day-2 unweighted 2-opt | Day-3/4 weighted final."""
+    """source | rank mapping | unweighted 2-opt | weighted final."""
     source, target = common.load_pair(SIDE)
     rank = rank_assignment(source, target)
     plain = swap_assignment(source, target, seed=0, engine="numba")

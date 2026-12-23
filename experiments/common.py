@@ -1,4 +1,4 @@
-"""Shared plumbing for the Day-6 experiments (doc §5.1).
+"""Shared plumbing for the experiments (doc §5.1).
 
 Every run records its config (including seed and engine), a content-hashed
 ``run_id``, the canonical ``metrics.evaluate`` record, and one row in
@@ -81,7 +81,7 @@ def load_pair(side: int, source_path: Path | None = None, target_path: Path | No
 
 
 def make_weights(mode: str, target: np.ndarray, strength: float, w_min: int) -> np.ndarray:
-    """Weights for a run; ``uniform`` is the all-255 field used by Day-2."""
+    """Weights for a run; ``uniform`` is the all-255 field (no weighting)."""
     n = target.shape[0] * target.shape[1]
     if mode == "uniform":
         return np.full(n, 255, dtype=np.int64)

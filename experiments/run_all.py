@@ -1,4 +1,4 @@
-"""Run every Day-6 experiment in order, then write experiments/results/summary.md.
+"""Run every experiment in order, then write experiments/results/summary.md.
 
     python experiments/run_all.py     # budget: < 10 min (doc §9)
 """
@@ -119,7 +119,7 @@ def _p_table() -> list[str]:
     high_span = f"{min(v for v in highs if v is not None):.3f} ~ {max(v for v in highs if v is not None):.3f}"
     lines += [
         "",
-        f"> 注：本表 `low_align` 落在 {low_span}、`high_retain` 落在 {high_span}，都远未达到 Day-2 文档写的 "
+        f"> 注：本表 `low_align` 落在 {low_span}、`high_retain` 落在 {high_span}，都远未达到早期文档写的 "
         "0.80 / 0.45 目标线。这不是实现偏差，而是这对素材的固有性质：源图是黑白航拍，"
         "亮度直方图与彩色目标图不匹配——置换无法把整张脸变亮（亮像素数量不够），结构只能靠纹理/边缘体现，"
         "于是整图皮尔逊相关会落到 0 附近甚至为负。同理，整幅置换会打散任何固定尺度的邻域，"
@@ -301,11 +301,11 @@ def _hypotheses() -> list[str]:
 def write_summary() -> Path:
     common.RESULTS.mkdir(parents=True, exist_ok=True)
     lines = [
-        "# Day-6 实验结果汇总",
+        "# 实验结果汇总",
         "",
         "- 输入：`assets/source.jpg` + `assets/target.jpg`（`crop_square` → `resize`，与 CLI 同一链路）",
         "- 引擎：`numba`（与 `py` 引擎同 seed 逐位一致，见 `tests/test_engine.py`）",
-        "- 指标口径：`src/ppm/metrics.py`（唯一来源）。Day-2 文档的 `low_align > 0.80` / `high_retain > 0.45`"
+        "- 指标口径：`src/ppm/metrics.py`（唯一来源）。早期文档的 `low_align > 0.80` / `high_retain > 0.45`"
         " 两条参考线已不适用于当前素材（见 §2 注），硬指标只保留 `mean_disp_norm < 0.25`",
         "- 明细：`experiments/results/runs.csv`（列顺序固定，`elapsed_s` 不参与复现比对）",
         "- 生成：`python experiments/run_all.py`",
