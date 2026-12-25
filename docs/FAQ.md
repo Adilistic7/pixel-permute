@@ -28,15 +28,30 @@ P 扫描（8→40，`summary.md` §2）显示默认值落在曲线中段：不�
 ## 5. 为什么 2-opt 只重算两个格子？为什么算法一定会终止？
 
 交换 `(i, j)` 只改这两格的映射，其它格子的代价不变，所以增量是 O(1) token（`cost(i,a_j)+cost(j,a_i)` 对 `cost(i,a_i)+cost(j,a_j)`）。
-交换判据是两格总代价**严格下降**，总代价是整数且有下界，严格下降序列有限 ，最终一定会停止（[mapping.py](../src/ppm/mapping.py)）。
+交换判据是两格总代价**严格下降**，窗口大小每代乘 0.99 取整，至少减 1，有限代后一定缩到 `<4`；此时只要一代内成功交换少于 10 次就停。而成功交换总次数有限，迟早会掉到 10 以下，所以算法最终一定会终止。
 
 ## 6. 启发式离最优差多少？
 
-我们在边长 16/24/32（像素数 256～1024）这种小规模上，用 scipy 求出全局精确最优解时间，再拿我们搜索得到的时间去比。
+由于时间和算力原因，我们在边长 16/24/32（像素数 256～1024）这种小规模上，用 scipy 求出全局精确最优解时间，再拿我们搜索得到的时间去比，最后近似得出128以及更大尺寸图片的时间范围，这是推断而不是实测，另外时间也不是本项目最主要关注的问题，如果需要用自己的设备测试大图可以输入以下命令。
 
 边长=16/24/32 × P=13/20/40 九组：`gap`的值在 **1.73%–3.26%**，`gap`的绝对值 全部 ≥ 0
 （`experiments/results/gap.csv`，精确解由 `src/ppm/optimal.py` 的 scipy LSA 给出，side ≤ 32 闸门）。
-精确解耗时 0.006–0.145 s，启发式 0.001–0.01 s，但启发式在更大网格上只能给上界、没有 gap。
+精确解耗时 0.006–0.145 s，启发式 0.001–0.01 s，但启发式算法在更大网格上只能给上界、没有 gap，因为启发式给出的是一个合法方案，不需要知道最优结果是多少。
+
+有算力的机器可以直接实测大图耗时（不再依赖推断）：
+
+```bash
+# 默认跑 64/128/192/256/512，P=13、seed=0、auto 权重、numba 引擎
+python experiments/bench_large.py
+# 只跑三档，并保留 result/contact/assignment 落盘
+python experiments/bench_large.py --sides 64,128,256 --save
+# 没有 numba 时退回纯 Python 内核（很慢，仅用于验证正确性）
+python experiments/bench_large.py --sides 64 --engine py
+```
+
+结果追加到 `experiments/results/runs.csv`（列与其余实验完全一致，每行含 seed 与 engine），同时生成
+`experiments/results/bench_large.md`：side、n、代数、耗时、每像素耗时（µs）、相对第一档的耗时倍数，以及
+`total_cost / low_align / high_retain / mean_disp_norm`。<br />
 
 ## 7. 为什么PSNR不能作为图像评估的标准？
 

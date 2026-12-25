@@ -80,6 +80,8 @@ python experiments/make_report_figs.py   # report/figs/fig1..fig4，本机约 16
 | `report/figs/fig4_curves.png` | P 敏感性三条曲线 + P=13 竖线 |
 
 单个实验也可以单独跑：`python experiments/eval_gap.py`、`sweep_p.py`、`sweep_weights.py`、`sweep_side.py`、`sweep_seed.py`。
+大图耗时实测（不参与上面的 600 s 预算，按机器性能决定）：`python experiments/bench_large.py`，结果追加到
+`runs.csv` 并另写 `experiments/results/bench_large.md`。
 
 ## 6. 复现性怎么验
 
